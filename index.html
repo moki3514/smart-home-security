@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Home Security</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- App-like feel -->
+<meta name="theme-color" content="#0a2540">
+<link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3064/3064197.png">
+
+<style>
+/* ======================================================
+   GLOBAL STYLES
+====================================================== */
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:'Segoe UI', Arial, sans-serif;
+    background:#f4f6f8;
+    color:#333;
+}
+
+/* ======================================================
+   MAIN SITE
+====================================================== */
+header{
+    background:#0a2540;
+    color:white;
+    text-align:center;
+    padding:22px 15px;
+}
+
+nav{
+    background:#133b5c;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:white;
+    padding:15px 20px;
+    text-decoration:none;
+    font-weight:600;
+    cursor:pointer;
+}
+
+nav a:hover{
+    background:#1d5c8f;
+}
+
+/* ======================================================
+   PAGES
+====================================================== */
+.page{
+    display:none;
+    padding:60px 20px;
+    max-width:1000px;
+    margin:auto;
+}
+
+.page img{
+    width:100%;
+    max-height:350px;
+    object-fit:cover;
+    border-radius:12px;
+    margin:25px 0;
+}
+
+/* ======================================================
+   FORMS
+====================================================== */
+form{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+
+input,textarea,button{
+    width:100%;
+    padding:12px;
+    margin-top:12px;
+}
+
+textarea{
+    resize:none;
+    height:120px;
+}
+
+button{
+    background:#0a2540;
+    color:white;
+    border:none;
+    font-weight:bold;
+}
+
+/* ======================================================
+   FOOTER
+====================================================== */
+footer{
+    background:#0a2540;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+
+/* ======================================================
+   MOBILE APP MODE
+====================================================== */
+@media (max-width:768px){
+
+    body{
+        background:#eaeef3;
+    }
+
+    .page{
+        padding:20px 15px 90px;
+    }
+
+    nav{
+        position:fixed;
+        bottom:0;
+        left:0;
+        width:100%;
+        height:65px;
+        justify-content:space-around;
+        align-items:center;
+        z-index:1000;
+    }
+
+    nav a{
+        flex:1;
+        text-align:center;
+        font-size:14px;
+        padding:10px 0;
+    }
+
+    footer{
+        display:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MAIN APP -->
+<header>
+    <h1>Smart Home Security</h1>
+    <p>Protecting your home with modern technology</p>
+</header>
+
+<nav>
+    <a onclick="showPage('index')">Index</a>
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('contact')">Contact</a>
+    <a onclick="showPage('feedback')">Feedback</a>
+</nav>
+
+<!-- INDEX -->
+<div id="index" class="page">
+    <h2>Welcome</h2>
+    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c">
+    <p>Welcome to the Smart Home Security System.</p>
+</div>
+
+<!-- HOME -->
+<div id="home" class="page">
+    <h2>Home Security</h2>
+    <img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1200&q=80">
+    <p>Monitor cameras, alarms and smart locks.</p>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="page">
+    <h2>Contact</h2>
+    <form onsubmit="submitForm(event,'Message sent successfully!')">
+        <input placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message" required></textarea>
+        <button>Send</button>
+    </form>
+</div>
+
+<!-- FEEDBACK -->
+<div id="feedback" class="page">
+    <h2>Feedback</h2>
+    <form onsubmit="submitForm(event,'Thank you for your feedback!')">
+        <input placeholder="Your Name" required>
+        <textarea placeholder="Your Feedback" required></textarea>
+        <button>Submit</button>
+    </form>
+</div>
+
+<footer>
+    <p>© 2026 Smart Home Security</p>
+</footer>
+
+<script>
+function showPage(id){
+    document.querySelectorAll(".page").forEach(p=>{
+        p.style.display="none";
+    });
+    document.getElementById(id).style.display="block";
+}
+
+// show index page by default
+showPage("index");
+
+function submitForm(e,msg){
+    e.preventDefault();
+    alert(msg);
+    e.target.reset();
+}
+</script>
+
+</body>
+</html>
